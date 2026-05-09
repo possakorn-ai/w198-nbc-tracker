@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)file:///Users/possakorn/Downloads/index.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBC Tracker 2569 — W198</title>
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--border:#e2e8f0;--text:#1e293b;--text2:#64748b;--gold:#f59e0b;--nav:#1e3a5f;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);}
+
+.tab-nav{display:flex;align-items:center;background:var(--nav);padding:0 24px;gap:4px;}
+.tab-nav-title{color:#fff;font-size:15px;font-weight:800;margin-right:20px;white-space:nowrap;}
+.tab-btn{padding:14px 22px;color:#93c5fd;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .2s;}
+.tab-btn:hover{color:#fff;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* HEADER */
+.p1-header{background:var(--nav);padding:18px 24px 20px;color:#fff;}
+.p1-title{font-size:18px;font-weight:800;margin-bottom:2px;}
+.p1-sub{font-size:12px;color:#93c5fd;margin-bottom:14px;}
+.kpi-row{display:flex;gap:10px;flex-wrap:wrap;}
+.kpi{flex:1;min-width:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 16px;}
+.kpi-lbl{font-size:10px;color:#93c5fd;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.kpi-val{font-size:20px;font-weight:900;}
+
+/* MONTH BAR */
+.month-bar{display:flex;align-items:center;gap:12px;padding:10px 24px;background:#f1f5f9;border-bottom:1px solid var(--border);font-size:12px;flex-wrap:wrap;}
+.month-bar label{font-weight:600;color:var(--text);}
+.month-sel{padding:4px 10px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:12px;font-weight:600;outline:none;cursor:pointer;}
+.month-hint{color:var(--text2);font-size:11px;}
+
+/* TOOLBAR */
+.p1-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 24px;background:var(--surface);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.tier-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.ttab{padding:4px 12px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.ttab:hover{border-color:#94a3b8;color:var(--text);}
+.ttab.active{color:#fff;font-weight:700;}
+.p1-search{margin-left:auto;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:12px;outline:none;width:200px;transition:border-color .2s;}
+.p1-search:focus{border-color:#3b82f6;}
+.p1-search::placeholder{color:var(--text2);}
+
+/* SECTION */
+.section-wrap{padding:16px 24px;}
+.section-block{margin-bottom:24px;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);border:1px solid var(--border);}
+.section-head{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;color:#fff;font-weight:700;font-size:14px;}
+.sh-right{display:flex;gap:16px;font-size:11px;opacity:.9;font-weight:500;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;background:#fff;}
+thead tr{background:#f8fafc;}
+th{padding:9px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--border);white-space:nowrap;}
+th.r{text-align:right;}
+td{padding:10px 12px;border-bottom:1px solid #f1f5f9;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr{transition:background .12s;}
+tbody tr:hover td{background:#f8fafc;}
+tbody tr.done-row td{background:#f0fdf4;}
+tbody tr.done-row:hover td{background:#dcfce7;}
+
+.rank-cell{font-size:13px;font-weight:800;width:44px;text-align:center;}
+.agent-id{font-size:10px;color:var(--text2);}
+.agent-name{font-size:13px;font-weight:700;color:var(--text);}
+
+.nbc-input-cell{width:130px;padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-weight:700;text-align:right;color:#1e3a5f;outline:none;background:var(--bg);transition:border-color .2s;}
+.nbc-input-cell:focus{border-color:#3b82f6;background:#fff;}
+
+.num-r{text-align:right;}
+.big-num{font-size:15px;font-weight:800;white-space:nowrap;}
+.sub-txt{font-size:10px;color:var(--text2);margin-top:2px;}
+.c-done{color:#16a34a;}.c-close{color:#d97706;}.c-mid{color:#0ea5e9;}.c-far{color:#ef4444;}
+.avg-val{font-size:14px;font-weight:800;color:#7c3aed;white-space:nowrap;}
+.avg-sub{font-size:10px;color:var(--text2);margin-top:2px;}
+
+/* ── GOAL BOX ── */
+.goal-box{
+  background:linear-gradient(135deg,#1e3a5f,#1e4080);
+  border:1.5px solid #3b82f6;
+  border-radius:10px;
+  padding:9px 12px;
+  display:block;
+  min-width:220px;
+}
+.goal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.goal-label{font-size:9px;color:#93c5fd;text-transform:uppercase;letter-spacing:.5px;font-weight:700;}
+/* Dropdown to pick goal tier */
+.goal-tier-sel{
+  padding:3px 7px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.15);
+  color:#fff;font-size:10px;font-weight:700;
+  outline:none;cursor:pointer;
+  max-width:140px;
+}
+.goal-tier-sel option{background:#1e3a5f;color:#fff;}
+.goal-tier-name{font-size:12px;font-weight:800;margin-bottom:5px;}
+.goal-stats{display:flex;gap:10px;flex-wrap:wrap;}
+.goal-stat{}
+.goal-stat-val{font-size:13px;font-weight:800;white-space:nowrap;}
+.goal-stat-sub{font-size:9px;color:#93c5fd;margin-top:1px;}
+
+/* top-done */
+.top-done-box{background:linear-gradient(135deg,#052e16,#14532d);border:1.5px solid #22c55e;border-radius:10px;padding:9px 12px;display:block;}
+.top-done-label{font-size:11px;font-weight:800;color:#4ade80;}
+
+/* Progress */
+.prog-wrap{display:flex;align-items:center;gap:8px;}
+.prog-track{flex:1;min-width:80px;height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:6px;transition:width .5s ease;}
+.prog-pct{font-size:11px;font-weight:700;min-width:32px;text-align:right;}
+
+.no-rows{text-align:center;padding:32px;color:var(--text2);font-size:13px;}
+
+/* ════ PAGE 2 ════ */
+#tab-chart{padding:0;}
+.chart-page{min-height:100vh;background:linear-gradient(160deg,#0f172a 0%,#1e3a5f 60%,#0c2340 100%);}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) infinite;opacity:0;}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:var(--op,.6)}}
+.chart-inner{position:relative;z-index:1;}
+.chart-hero{display:flex;align-items:center;justify-content:space-between;padding:28px 32px 20px;}
+.chart-hero-title{font-size:24px;font-weight:900;color:#fff;margin-bottom:4px;}
+.chart-hero-sub{font-size:13px;color:#93c5fd;}
+.mtn-illo{width:200px;flex-shrink:0;opacity:.5;}
+.chart-section{padding:0 32px 40px;}
+.csec-title{font-size:11px;font-weight:700;color:#93c5fd;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;margin-top:24px;}
+.tier-path-chart{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px 24px 20px;}
+.tier-path-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.tier-path-sub{font-size:11px;color:#64748b;margin-bottom:28px;}
+.tier-ruler-wrap{position:relative;padding-top:60px;padding-bottom:72px;}
+.tier-ruler{position:relative;height:14px;background:rgba(255,255,255,.08);border-radius:8px;}
+.tier-segment{position:absolute;top:0;bottom:0;opacity:.4;}
+.tier-segment:first-child{border-radius:8px 0 0 8px;}
+.tier-segment:last-child{border-radius:0 8px 8px 8px;}
+.tier-marker{position:absolute;top:-3px;width:2px;height:20px;background:rgba(255,255,255,.25);transform:translateX(-50%);}
+.tier-marker-label{position:absolute;top:22px;transform:translateX(-50%);font-size:8.5px;white-space:nowrap;text-align:center;line-height:1.4;}
+.tier-marker-short{font-weight:700;display:block;}
+.tier-marker-nbc{color:#64748b;display:block;font-size:7.5px;}
+.agent-pins-layer{position:absolute;top:0;left:0;right:0;height:60px;}
+.apin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:default;transition:z-index 0s;}
+.apin:hover{z-index:100;}
+.apin-name{position:absolute;font-size:8.5px;font-weight:700;color:#e2e8f0;white-space:nowrap;text-align:center;line-height:1.2;margin-bottom:2px;text-shadow:0 1px 3px rgba(0,0,0,.9);transform:translateX(-50%);}
+.apin-dot{position:absolute;bottom:0;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 6px rgba(0,0,0,.6);}
+.apin-tip{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.95);border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:5px 9px;font-size:10px;font-weight:700;color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 2px 10px rgba(0,0,0,.6);z-index:200;}
+.apin:hover .apin-tip{opacity:1;}
+.tier-dist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
+.td-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;}
+.td-name{font-size:10px;font-weight:700;margin-bottom:4px;}
+.td-count{font-size:26px;font-weight:900;color:#fff;line-height:1;}
+.td-pct{font-size:10px;color:#64748b;margin:2px 0 6px;}
+.td-bar-wrap{background:rgba(255,255,255,.08);border-radius:4px;height:5px;overflow:hidden;}
+.td-bar-fill{height:100%;border-radius:4px;}
+.team-hbar-list{display:flex;flex-direction:column;gap:7px;}
+.thbar-row{display:flex;align-items:center;gap:10px;}
+.thbar-name{width:120px;font-size:10px;font-weight:600;color:#e2e8f0;text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.thbar-track{flex:1;height:22px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden;position:relative;}
+.thbar-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:700;color:rgba(255,255,255,.9);white-space:nowrap;transition:width .7s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.thbar-fill::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);animation:sh 3s infinite;}
+@keyframes sh{to{left:160%}}
+.thbar-meta{width:100px;flex-shrink:0;font-size:10px;}
+.thbar-nbc{font-weight:800;color:#fff;}
+.thbar-tier{color:#64748b;}
+</style>
+</head>
+<body>
+
+<div class="tab-nav">
+  <div class="tab-nav-title">🏆 W198 NBC Tracker 2569</div>
+  <button class="tab-btn active" onclick="switchTab(&#39;table&#39;,this)">📋 ตาราง NBC</button>
+  <button class="tab-btn" onclick="switchTab(&#39;chart&#39;,this)">📊 กราฟภาพรวม</button>
+</div>
+
+<!-- ════ PAGE 1 ════ -->
+<div id="tab-table" class="tab-panel active">
+  <div class="p1-header">
+    <div class="p1-title">NBC Tracker — ยอดสะสมปี 2569</div>
+    <div class="p1-sub">กรอกยอด NBC · ระบบแสดงยอดคงเหลือ เฉลี่ย/เดือน และเป้าคุณวุฒิที่เลือกอัตโนมัติ</div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">ตัวแทนทั้งหมด</div><div class="kpi-val" style="color:#7dd3fc" id="k1">19</div></div>
+      <div class="kpi"><div class="kpi-lbl">✅ ถึงเป้า</div><div class="kpi-val" style="color:#4ade80" id="k2">2</div></div>
+      <div class="kpi"><div class="kpi-lbl">🏃 กำลังวิ่ง</div><div class="kpi-val" style="color:#fb923c" id="k3">17</div></div>
+      <div class="kpi"><div class="kpi-lbl">NBC ทีมรวม</div><div class="kpi-val" style="color:#fbbf24" id="k4">756,297.61</div></div>
+      <div class="kpi"><div class="kpi-lbl">เฉลี่ย/คน</div><div class="kpi-val" style="color:#c084fc" id="k5">39,805</div></div>
+    </div>
+  </div>
+
+  <div class="month-bar">
+    <label>📅 เดือนปัจจุบัน:</label>
+    <select class="month-sel" id="monthSel" onchange="renderTable()">
+      <option value="1">มกราคม (เหลือ 11 เดือน)</option>
+      <option value="2">กุมภาพันธ์ (เหลือ 10 เดือน)</option>
+      <option value="3">มีนาคม (เหลือ 9 เดือน)</option>
+      <option value="4">เมษายน (เหลือ 8 เดือน)</option>
+      <option value="5" selected="">พฤษภาคม (เหลือ 7 เดือน)</option>
+      <option value="6">มิถุนายน (เหลือ 6 เดือน)</option>
+      <option value="7">กรกฎาคม (เหลือ 5 เดือน)</option>
+      <option value="8">สิงหาคม (เหลือ 4 เดือน)</option>
+      <option value="9">กันยายน (เหลือ 3 เดือน)</option>
+      <option value="10">ตุลาคม (เหลือ 2 เดือน)</option>
+      <option value="11">พฤศจิกายน (เหลือ 1 เดือน)</option>
+      <option value="12">ธันวาคม (เดือนสุดท้าย)</option>
+    </select>
+    <span class="month-hint">💡 ใช้คำนวณเฉลี่ยต่อเดือนที่ต้องทำ</span>
+  </div>
+
+  <div class="p1-toolbar">
+    <div class="tier-tabs">
+      <button class="ttab active" onclick="setFilter(&#39;all&#39;,this)" style="background:#1e3a5f;color:#fff;border-color:#1e3a5f">ทั้งหมด</button>
+      <div id="tierTabBtns"><button class="ttab" onclick="setFilter(0,this)">AXA Prime Submit</button><button class="ttab" onclick="setFilter(1,this)">Pre KTAXA Prime</button><button class="ttab" onclick="setFilter(2,this)">AXA Prime Bronze</button><button class="ttab" onclick="setFilter(3,this)">AXA Prime Silver</button><button class="ttab" onclick="setFilter(4,this)">New Zealand</button><button class="ttab" onclick="setFilter(5,this)">AXA Prime Gold</button><button class="ttab" onclick="setFilter(6,this)">AXA Prime Platinum</button><button class="ttab" onclick="setFilter(7,this)">AXA Prime Blue Diamond</button></div>
+    </div>
+    <input class="p1-search" id="p1Search" placeholder="🔍 ค้นหาชื่อ / รหัส…" oninput="renderTable()">
+  </div>
+
+  <div class="section-wrap" id="sectionWrap"><div class="section-block"><div class="section-head" style="background: rgb(100, 116, 139);"><span>🏅 AXA Prime Submit</span><span class="sh-right"><span>19 คน</span><span>เป้า 150,000 NBC</span></span></div><table><thead><tr>
+      <th style="width:44px;text-align:center">อันดับ</th>
+      <th>รหัส / ชื่อ</th>
+      <th class="r">NBC สะสม</th>
+      <th class="r">คงเหลือ (tier นี้)</th>
+      <th class="r">เฉลี่ย/เดือน</th>
+      <th>🎯 เป้าคุณวุฒิที่ต้องการ</th>
+      <th style="min-width:130px">ความคืบหน้า</th>
+    </tr></thead><tbody><tr class="done-row">
+        <td class="rank-cell">🥇</td>
+        <td><div class="agent-id">128254</div><div class="agent-name">SUKANYA SRISUWAN</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="128254" value="218445.97" placeholder="0"></td>
+        <td>
+          <div class="big-num c-done num-r">✅ ครบ!</div>
+          
+        </td>
+        <td class="num-r">
+          <div class="avg-val" style="color:#16a34a">✅</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="128254">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +131,554.03
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">16,445/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:100%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">100%</span>
+          </div>
+        </td></tr><tr class="done-row">
+        <td class="rank-cell">🥈</td>
+        <td><div class="agent-id">122871</div><div class="agent-name">CHONRADA VICHITJOMTHONG</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="122871" value="151947.14" placeholder="0"></td>
+        <td>
+          <div class="big-num c-done num-r">✅ ครบ!</div>
+          
+        </td>
+        <td class="num-r">
+          <div class="avg-val" style="color:#16a34a">✅</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="122871">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +198,052.86
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">24,757/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:100%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">100%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">🥉</td>
+        <td><div class="agent-id">137406</div><div class="agent-name">CHARANYAPAT KHAMSILA</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="137406" value="135342.44" placeholder="0"></td>
+        <td>
+          <div class="big-num c-close num-r">14,657.56</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">1,833</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="137406">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +214,657.56
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">26,833/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:90%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">90%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#4</td>
+        <td><div class="agent-id">112129</div><div class="agent-name">PHAIRIN MAHADTHAI</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="112129" value="72425.91" placeholder="0"></td>
+        <td>
+          <div class="big-num c-mid num-r">77,574.09</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">9,697</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="112129">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +277,574.09
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">34,697/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:48%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">48%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#5</td>
+        <td><div class="agent-id">141831</div><div class="agent-name">SURASAK KUNTHONG</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="141831" value="52151.96" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">97,848.04</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">12,232</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="141831">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +297,848.04
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">37,232/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:35%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">35%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#6</td>
+        <td><div class="agent-id">126542</div><div class="agent-name">PORNTIWA KHANANIT</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="126542" value="47481.17" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">102,518.83</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">12,815</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="126542">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +302,518.83
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">37,815/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:32%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">32%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#7</td>
+        <td><div class="agent-id">124536</div><div class="agent-name">PONGTHEP SAETANG</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="124536" value="22130.89" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">127,869.11</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">15,984</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="124536">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +327,869.11
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">40,984/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:15%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">15%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#8</td>
+        <td><div class="agent-id">138035</div><div class="agent-name">KAEWJINDA JINDASUK</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="138035" value="16437.94" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">133,562.06</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">16,696</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="138035">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +333,562.06
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">41,696/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:11%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">11%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#9</td>
+        <td><div class="agent-id">141531</div><div class="agent-name">SIRIWIMON THONGJAN</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="141531" value="13269.79" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">136,730.21</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">17,092</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="141531">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +336,730.21
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">42,092/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:9%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">9%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#10</td>
+        <td><div class="agent-id">134753</div><div class="agent-name">RAWISADA INTAPONG</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="134753" value="12901.18" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">137,098.82</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">17,138</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="134753">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +337,098.82
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">42,138/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:9%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">9%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#11</td>
+        <td><div class="agent-id">138070</div><div class="agent-name">VIRUNLAK BUNUPATAM</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="138070" value="6052.5" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">143,947.5</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">17,994</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="138070">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +343,947.5
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">42,994/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:4%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">4%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#12</td>
+        <td><div class="agent-id">140935</div><div class="agent-name">SUCHADA LIKHAM</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="140935" value="3618.96" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">146,381.04</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,298</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="140935">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +346,381.04
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,298/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:2%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">2%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#13</td>
+        <td><div class="agent-id">133227</div><div class="agent-name">PATCHARAPORN SOONTHONWAT</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="133227" value="2735.47" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">147,264.53</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,409</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="133227">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +347,264.53
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,409/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:2%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">2%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#14</td>
+        <td><div class="agent-id">137873</div><div class="agent-name">PIMPAGAN MONGKONTANATAGOON</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="137873" value="1170.55" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">148,829.45</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,604</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="137873">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +348,829.45
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,604/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:1%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">1%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#15</td>
+        <td><div class="agent-id">139707</div><div class="agent-name">SUTTIPONG REANPANG</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="139707" value="185.74" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">149,814.26</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,727</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="139707">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +349,814.26
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,727/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:0%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">0%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#16</td>
+        <td><div class="agent-id">126990</div><div class="agent-name">SUTHEE CHURDJAI</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="126990" value="0" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">150,000</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,750</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="126990">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +350,000
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,750/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:0%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">0%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#17</td>
+        <td><div class="agent-id">136820</div><div class="agent-name">THANATPHOOM KUMSILA</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="136820" value="0" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">150,000</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,750</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="136820">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +350,000
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,750/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:0%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">0%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#18</td>
+        <td><div class="agent-id">139891</div><div class="agent-name">SUDARAK KAMONLERT</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="139891" value="0" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">150,000</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,750</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="139891">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +350,000
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,750/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:0%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">0%</span>
+          </div>
+        </td></tr><tr>
+        <td class="rank-cell">#19</td>
+        <td><div class="agent-id">143484</div><div class="agent-name">CHOMPUNUT PHIWSAUY</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="143484" value="0" placeholder="0"></td>
+        <td>
+          <div class="big-num c-far num-r">150,000</div>
+          <div class="sub-txt num-r">จาก 150,000</div>
+        </td>
+        <td class="num-r">
+          <div class="avg-val">18,750</div><div class="avg-sub">ต่อเดือน (8 เดือน)</div>
+        </td>
+        <td><div class="goal-box" style="border-color:#8b5cf6">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="143484">
+              <option value="0" disabled="">
+                Submit (ปัจจุบัน)
+              </option><option value="1" selected="">
+                Pre Prime
+              </option><option value="2">
+                Bronze
+              </option><option value="3">
+                Silver
+              </option><option value="4">
+                NZ ✈️
+              </option><option value="5">
+                Gold
+              </option><option value="6">
+                Platinum
+              </option><option value="7">
+                Blue 💎
+              </option>
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:#8b5cf6">Pre KTAXA Prime</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#fbbf24">
+                +350,000
+              </div>
+              <div class="goal-stat-sub">NBC ที่ต้องทำเพิ่ม</div>
+            </div>
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">43,750/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง Pre Prime (8 เดือน)</div>
+            </div>
+          </div>
+        </div></td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:0%;background:#64748b"></div></div>
+            <span class="prog-pct" style="color:#64748b">0%</span>
+          </div>
+        </td></tr></tbody></table></div></div>
+</div>
+
+<!-- ════ PAGE 2 ════ -->
+<div id="tab-chart" class="tab-panel">
+  <div class="chart-page">
+    <div class="stars" id="stars"></div>
+    <div class="chart-inner">
+      <div class="chart-hero">
+        <div>
+          <div class="chart-hero-title">📊 ภาพรวมทีม W198</div>
+          <div class="chart-hero-sub">ตำแหน่ง NBC ของแต่ละตัวแทนบนเส้นทางคุณวุฒิ</div>
+        </div>
+        <svg class="mtn-illo" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="0,200 100,60 200,200" fill="#1e40af" opacity=".7"></polygon>
+          <polygon points="80,200 200,20 320,200" fill="#2563eb" opacity=".8"></polygon>
+          <polygon points="180,200 310,5 400,200" fill="#1d4ed8" opacity=".7"></polygon>
+          <polygon points="200,20 178,70 222,65" fill="white" opacity=".7"></polygon>
+          <polygon points="310,5 288,55 332,50" fill="white" opacity=".75"></polygon>
+          <polygon points="100,60 84,95 116,90" fill="white" opacity=".6"></polygon>
+          <polyline points="20,195 80,155 140,120 200,80 260,50 310,20" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5,3" opacity=".9"></polyline>
+          <circle cx="80" cy="155" r="4" fill="#f59e0b"></circle><circle cx="140" cy="120" r="4" fill="#f59e0b"></circle>
+          <circle cx="200" cy="80" r="4" fill="#f59e0b"></circle><circle cx="260" cy="50" r="4" fill="#f59e0b"></circle>
+          <line x1="310" y1="20" x2="310" y2="2" stroke="white" stroke-width="2"></line>
+          <polygon points="310,2 322,8 310,14" fill="#ef4444"></polygon>
+        </svg>
+      </div>
+      <div class="chart-section">
+        <div class="csec-title">📍 ตำแหน่งของแต่ละตัวแทนบนเส้นทางคุณวุฒิ</div>
+        <div class="tier-path-chart">
+          <div class="tier-path-title">Road to AXA Prime Blue Diamond</div>
+          <div class="tier-path-sub">ชื่อย่อแสดงเหนือจุดแต่ละคน · hover เพื่อดูรายละเอียด</div>
+          <div class="tier-ruler-wrap" id="tierRulerWrap"></div>
+        </div>
+        <div class="csec-title" style="margin-top:28px">🏅 การกระจายตัวตาม Tier</div>
+        <div class="tier-dist-grid" id="tierDistGrid"></div>
+        <div class="csec-title" style="margin-top:8px">📈 NBC สะสมแต่ละตัวแทน</div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;">
+          <div class="team-hbar-list" id="hbarList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS=[
+  {name:"AXA Prime Submit",       short:"Submit",    target:150000,  color:"#64748b"},
+  {name:"Pre KTAXA Prime",        short:"Pre Prime", target:350000,  color:"#8b5cf6"},
+  {name:"AXA Prime Bronze",       short:"Bronze",    target:400000,  color:"#b45309"},
+  {name:"AXA Prime Silver",       short:"Silver",    target:600000,  color:"#94a3b8"},
+  {name:"New Zealand",            short:"NZ ✈️",     target:750000,  color:"#f59e0b"},
+  {name:"AXA Prime Gold",         short:"Gold",      target:900000,  color:"#eab308"},
+  {name:"AXA Prime Platinum",     short:"Platinum",  target:1200000, color:"#ec4899"},
+  {name:"AXA Prime Blue Diamond", short:"Blue 💎",   target:1500000, color:"#3b82f6"},
+];
+const MAX_NBC=1500000;
+
+const AGENTS=[
+  {id:"112129",name:"PHAIRIN MAHADTHAI"},
+  {id:"122871",name:"CHONRADA VICHITJOMTHONG"},
+  {id:"124536",name:"PONGTHEP SAETANG"},
+  {id:"126542",name:"PORNTIWA KHANANIT"},
+  {id:"126990",name:"SUTHEE CHURDJAI"},
+  {id:"128254",name:"SUKANYA SRISUWAN"},
+  {id:"133227",name:"PATCHARAPORN SOONTHONWAT"},
+  {id:"134753",name:"RAWISADA INTAPONG"},
+  {id:"136820",name:"THANATPHOOM KUMSILA"},
+  {id:"137406",name:"CHARANYAPAT KHAMSILA"},
+  {id:"137873",name:"PIMPAGAN MONGKONTANATAGOON"},
+  {id:"138035",name:"KAEWJINDA JINDASUK"},
+  {id:"138070",name:"VIRUNLAK BUNUPATAM"},
+  {id:"139707",name:"SUTTIPONG REANPANG"},
+  {id:"139891",name:"SUDARAK KAMONLERT"},
+  {id:"140935",name:"SUCHADA LIKHAM"},
+  {id:"141531",name:"SIRIWIMON THONGJAN"},
+  {id:"141831",name:"SURASAK KUNTHONG"},
+  {id:"143484",name:"CHOMPUNUT PHIWSAUY"},
+];
+
+const PIN_COLORS=["#f87171","#fb923c","#fbbf24","#a3e635","#34d399","#22d3ee","#60a5fa","#818cf8","#c084fc","#f472b6","#f43f5e","#84cc16","#06b6d4","#6366f1","#d946ef","#0ea5e9","#10b981","#f59e0b","#e879f9"];
+
+// NBC data อัพเดท ณ พ.ค. 2569
+const NBC_DATA={
+  "128254":218445.97,"122871":151947.14,"137406":135342.44,
+  "112129":72425.91,"141831":52151.96,"126542":47481.17,
+  "124536":22130.89,"138035":16437.94,"141531":13269.79,
+  "134753":12901.18,"138070":6052.50,"140935":3618.96,
+  "133227":2735.47,"137873":1170.55,"139707":185.74,
+  "136820":0,"126990":0,"139891":0,"143484":0,
+};
+function tierForNBC(nbc){let i=0;for(let j=0;j<TIERS.length-1;j++){if(nbc>=TIERS[j+1].target)i=j+1;}return i;}
+
+// state: { agentId: { tier, nbc, goalTier } }
+let state={};
+// Version stamp — เมื่อ version เปลี่ยน จะล้างข้อมูลเก่าและโหลดใหม่จาก NBC_DATA
+const DATA_VERSION='2569v2-may09';
+try{
+  const ver=localStorage.getItem('nbcDataVersion');
+  if(ver===DATA_VERSION){
+    const s=localStorage.getItem('nbcState2569v2');
+    if(s)state=JSON.parse(s);
+  } else {
+    // version ใหม่ → ล้างข้อมูลเก่า จะโหลดจาก NBC_DATA
+    localStorage.removeItem('nbcState2569v2');
+    localStorage.setItem('nbcDataVersion',DATA_VERSION);
+  }
+}catch(e){}
+AGENTS.forEach((a,i)=>{
+  if(!state[a.id]){
+    const nbc=NBC_DATA[a.id]||0;
+    state[a.id]={tier:tierForNBC(nbc),nbc:nbc,goalTier:null};
+  }
+  if(state[a.id].goalTier===undefined||state[a.id].goalTier===null){
+    const ti=state[a.id].tier||0;
+    state[a.id].goalTier=Math.min(ti+1,TIERS.length-1);
+  }
+});
+
+function save(){try{localStorage.setItem('nbcState2569v2',JSON.stringify(state));}catch(e){}}
+function fmt(n){return Number(n).toLocaleString('en-US');}
+function getMonthsLeft(){return 12-parseInt(document.getElementById('monthSel').value)+1;}
+
+let activeFilter='all';
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  if(id==='chart')renderChart();
+}
+
+function buildTierTabs(){
+  document.getElementById('tierTabBtns').innerHTML=TIERS.map((t,i)=>
+    `<button class="ttab" onclick="setFilter(${i},this)">${t.name}</button>`).join('');
+}
+function setFilter(val,btn){
+  activeFilter=val;
+  document.querySelectorAll('.ttab').forEach(b=>{b.classList.remove('active');b.style.cssText='';});
+  btn.classList.add('active');
+  if(val==='all')btn.style.cssText='background:#1e3a5f;color:#fff;border-color:#1e3a5f';
+  else{const c=TIERS[val].color;btn.style.cssText=`background:${c};color:#fff;border-color:${c}`;}
+  renderTable();
+}
+
+/* ════ TABLE ════ */
+function renderTable(){
+  const q=(document.getElementById('p1Search').value||'').toLowerCase();
+  const monthsLeft=getMonthsLeft();
+  const wrap=document.getElementById('sectionWrap');
+  wrap.innerHTML='';
+
+  const ranked=[...AGENTS].map(a=>({id:a.id,nbc:state[a.id].nbc||0})).sort((a,b)=>b.nbc-a.nbc);
+  const rankMap={};ranked.forEach((a,i)=>rankMap[a.id]=i+1);
+
+  const groups=TIERS.map((_,i)=>({ti:i,agents:[]}));
+  AGENTS.forEach(a=>{
+    const s=state[a.id];
+    if(q&&!a.name.toLowerCase().includes(q)&&!a.id.includes(q))return;
+    if(activeFilter!=='all'&&s.tier!==activeFilter)return;
+    groups[s.tier].agents.push(a);
+  });
+  groups.forEach(g=>g.agents.sort((a,b)=>(state[b.id].nbc||0)-(state[a.id].nbc||0)));
+
+  if(!groups.some(g=>g.agents.length)){wrap.innerHTML=`<div class="no-rows">ไม่พบตัวแทนที่ค้นหา</div>`;return;}
+
+  groups.forEach(g=>{
+    if(!g.agents.length)return;
+    const tier=TIERS[g.ti];
+    const block=document.createElement('div');block.className='section-block';
+    const head=document.createElement('div');head.className='section-head';
+    head.style.background=tier.color;
+    head.innerHTML=`<span>🏅 ${tier.name}</span><span class="sh-right"><span>${g.agents.length} คน</span><span>เป้า ${fmt(tier.target)} NBC</span></span>`;
+    block.appendChild(head);
+
+    const tbl=document.createElement('table');
+    tbl.innerHTML=`<thead><tr>
+      <th style="width:44px;text-align:center">อันดับ</th>
+      <th>รหัส / ชื่อ</th>
+      <th class="r">NBC สะสม</th>
+      <th class="r">คงเหลือ (tier นี้)</th>
+      <th class="r">เฉลี่ย/เดือน</th>
+      <th>🎯 เป้าคุณวุฒิที่ต้องการ</th>
+      <th style="min-width:130px">ความคืบหน้า</th>
+    </tr></thead>`;
+
+    const tbody=document.createElement('tbody');
+    g.agents.forEach(a=>{
+      const s=state[a.id];
+      const nbc=s.nbc||0;
+      const ti=s.tier;
+      const curTier=TIERS[ti];
+      const curTarget=curTier.target;
+      const curRemain=Math.max(0,curTarget-nbc);
+      const pct=Math.min(100,Math.round(nbc/curTarget*100));
+      const curDone=curRemain===0;
+      const rank=rankMap[a.id];
+      const curMonthAvg=curDone?0:Math.ceil(curRemain/monthsLeft);
+
+      // Goal tier — default to next tier or saved
+      const isTopTier=ti>=TIERS.length-1;
+      let goalTi=s.goalTier;
+      // clamp: must be > current tier unless top
+      if(!isTopTier && goalTi<=ti) goalTi=ti+1;
+      if(goalTi>=TIERS.length) goalTi=TIERS.length-1;
+
+      const goalTier=TIERS[goalTi];
+      const goalRemain=Math.max(0,goalTier.target-nbc);
+      const goalDone=goalRemain===0;
+      const goalMonthAvg=goalDone?0:Math.ceil(goalRemain/monthsLeft);
+
+      let rc='c-far';
+      if(curDone)rc='c-done';else if(pct>=70)rc='c-close';else if(pct>=40)rc='c-mid';
+      const rankEmoji=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':`#${rank}`;
+
+      // Build goal box options — only tiers above current
+      const opts=TIERS.map((t,i)=>{
+        if(i<=ti&&!isTopTier)return ''; // skip current and below unless top tier
+        return `<option value="${i}"${i===goalTi?' selected':''}>${t.short}</option>`;
+      }).join('');
+
+      // Goal box content
+      let goalBoxHTML='';
+      if(isTopTier&&goalDone){
+        goalBoxHTML=`<div class="top-done-box"><div class="top-done-label">🏆 Blue Diamond — สูงสุดแล้ว!</div></div>`;
+      } else {
+        goalBoxHTML=`<div class="goal-box" style="border-color:${goalTier.color}">
+          <div class="goal-top">
+            <span class="goal-label">🎯 เป้าคุณวุฒิ</span>
+            <select class="goal-tier-sel" data-id="${a.id}">
+              ${TIERS.map((t,i)=>`<option value="${i}"${i===goalTi?' selected':''}${i<=ti&&!isTopTier?' disabled':''}>
+                ${i<=ti&&!isTopTier?'':''}${t.short}${i===ti?' (ปัจจุบัน)':i<ti?' ✓':''}
+              </option>`).join('')}
+            </select>
+          </div>
+          <div class="goal-tier-name" style="color:${goalTier.color}">${goalTier.name}</div>
+          <div class="goal-stats">
+            <div class="goal-stat">
+              <div class="goal-stat-val" style="color:${goalDone?'#4ade80':'#fbbf24'}">
+                ${goalDone?'✅ ถึงแล้ว!':'+'+fmt(goalRemain)}
+              </div>
+              <div class="goal-stat-sub">${goalDone?'ยินดีด้วย!':'NBC ที่ต้องทำเพิ่ม'}</div>
+            </div>
+            ${!goalDone&&goalMonthAvg>0?`<div class="goal-stat">
+              <div class="goal-stat-val" style="color:#a78bfa">${fmt(goalMonthAvg)}/เดือน</div>
+              <div class="goal-stat-sub">เพื่อถึง ${goalTier.short} (${monthsLeft} เดือน)</div>
+            </div>`:''}
+          </div>
+        </div>`;
+      }
+
+      const tr=document.createElement('tr');
+      if(curDone)tr.className='done-row';
+      tr.innerHTML=`
+        <td class="rank-cell">${rankEmoji}</td>
+        <td><div class="agent-id">${a.id}</div><div class="agent-name">${a.name}</div></td>
+        <td class="num-r"><input class="nbc-input-cell" type="number" min="0" data-id="${a.id}" value="${nbc}" placeholder="0"></td>
+        <td>
+          <div class="big-num ${rc} num-r">${curDone?'✅ ครบ!':fmt(curRemain)}</div>
+          ${!curDone?`<div class="sub-txt num-r">จาก ${fmt(curTarget)}</div>`:''}
+        </td>
+        <td class="num-r">
+          ${curDone
+            ?`<div class="avg-val" style="color:#16a34a">✅</div>`
+            :`<div class="avg-val">${fmt(curMonthAvg)}</div><div class="avg-sub">ต่อเดือน (${monthsLeft} เดือน)</div>`}
+        </td>
+        <td>${goalBoxHTML}</td>
+        <td>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${curTier.color}"></div></div>
+            <span class="prog-pct" style="color:${curTier.color}">${pct}%</span>
+          </div>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+
+    tbl.appendChild(tbody);block.appendChild(tbl);wrap.appendChild(block);
+  });
+
+  // Events
+  wrap.querySelectorAll('.nbc-input-cell').forEach(inp=>{
+    inp.onchange=function(){
+      const id=this.dataset.id;
+      state[id].nbc=parseFloat(this.value)||0;
+      const newTi=tierForNBC(state[id].nbc);
+      state[id].tier=newTi;
+      // auto-advance goalTier if needed
+      if(state[id].goalTier!==null&&state[id].goalTier<=newTi&&newTi<TIERS.length-1){
+        state[id].goalTier=newTi+1;
+      }
+      save();updateKPI();renderTable();
+    };
+  });
+  wrap.querySelectorAll('.goal-tier-sel').forEach(sel=>{
+    sel.onchange=function(){
+      state[this.dataset.id].goalTier=parseInt(this.value);
+      save();renderTable();
+    };
+  });
+}
+
+function updateKPI(){
+  let done=0,total=0;
+  AGENTS.forEach(a=>{const s=state[a.id];const nbc=s.nbc||0;total+=nbc;if(nbc>=TIERS[s.tier].target)done++;});
+  document.getElementById('k2').textContent=done;
+  document.getElementById('k3').textContent=AGENTS.length-done;
+  document.getElementById('k4').textContent=fmt(total);
+  document.getElementById('k5').textContent=fmt(Math.round(total/AGENTS.length));
+}
+
+/* ════ CHART ════ */
+function renderChart(){renderTierPath();renderTierDist();renderHBar();renderStars();}
+
+function renderTierPath(){
+  const wrap=document.getElementById('tierRulerWrap');wrap.innerHTML='';
+  const ruler=document.createElement('div');ruler.className='tier-ruler';
+  TIERS.forEach((t,i)=>{
+    const prev=i===0?0:TIERS[i-1].target;
+    const seg=document.createElement('div');seg.className='tier-segment';
+    seg.style.cssText=`left:${(prev/MAX_NBC)*100}%;width:${((t.target-prev)/MAX_NBC)*100}%;background:${t.color}`;
+    ruler.appendChild(seg);
+  });
+  TIERS.forEach(t=>{
+    const pct=(t.target/MAX_NBC)*100;
+    const m=document.createElement('div');m.className='tier-marker';
+    m.style.left=pct+'%';
+    const nbcLabel=t.target>=1000000?(t.target/1000000).toFixed(1)+'M':(t.target/1000)+'K';
+    m.innerHTML=`<div class="tier-marker-label" style="color:${t.color}"><span class="tier-marker-short">${t.short}</span><span class="tier-marker-nbc">${nbcLabel}</span></div>`;
+    ruler.appendChild(m);
+  });
+
+  const pinsLayer=document.createElement('div');pinsLayer.className='agent-pins-layer';
+  const agentData=[...AGENTS].map((a,i)=>({...a,nbc:state[a.id].nbc||0,color:PIN_COLORS[i%PIN_COLORS.length],shortName:a.name.split(' ')[0]}));
+  const buckets={};
+  agentData.forEach(a=>{
+    const pct=Math.min(100,(a.nbc/MAX_NBC)*100);
+    const bk=Math.round(pct/1.5);
+    if(!buckets[bk])buckets[bk]=[];
+    buckets[bk].push({...a,pct});
+  });
+  Object.values(buckets).forEach(group=>{
+    group.sort((a,b)=>a.nbc-b.nbc);
+    group.forEach((a,bi)=>{
+      const nameTop=bi%2===0?2:22;
+      const pin=document.createElement('div');
+      pin.className='apin';
+      pin.style.cssText=`left:${a.pct}%;height:60px;position:absolute;width:1px;`;
+      pin.innerHTML=`
+        <div class="apin-name" style="top:${nameTop}px;color:${a.color}">${a.shortName}</div>
+        <div class="apin-dot" style="background:${a.color}"></div>
+        <div class="apin-tip">${a.name}<br>${fmt(a.nbc)} NBC · ${TIERS[tierForNBC(a.nbc)].short}</div>`;
+      pinsLayer.appendChild(pin);
+    });
+  });
+  ruler.appendChild(pinsLayer);
+  wrap.appendChild(ruler);
+}
+
+function renderTierDist(){
+  const grid=document.getElementById('tierDistGrid');grid.innerHTML='';
+  TIERS.forEach((t,i)=>{
+    const count=AGENTS.filter(a=>state[a.id].tier===i).length;
+    const pct=Math.round(count/AGENTS.length*100);
+    const card=document.createElement('div');card.className='td-card';
+    card.innerHTML=`<div class="td-name" style="color:${t.color}">${t.name}</div>
+      <div class="td-count">${count}</div><div class="td-pct">คน · ${pct}% ของทีม</div>
+      <div class="td-bar-wrap"><div class="td-bar-fill" style="width:${pct}%;background:${t.color}"></div></div>`;
+    grid.appendChild(card);
+  });
+}
+
+function renderHBar(){
+  const list=document.getElementById('hbarList');list.innerHTML='';
+  const sorted=[...AGENTS].map((a,i)=>({...a,nbc:state[a.id].nbc||0,ti:state[a.id].tier,color:PIN_COLORS[i%PIN_COLORS.length]})).sort((a,b)=>b.nbc-a.nbc);
+  const maxNBC=Math.max(sorted[0]?.nbc||1,150000);
+  sorted.forEach(a=>{
+    const tier=TIERS[a.ti];
+    const pct=Math.min(100,Math.round(a.nbc/tier.target*100));
+    const barW=Math.round(a.nbc/maxNBC*100);
+    const row=document.createElement('div');row.className='thbar-row';
+    row.innerHTML=`<div class="thbar-name" title="${a.name}">${a.name.split(' ')[0]}</div>
+      <div class="thbar-track"><div class="thbar-fill" style="width:${barW}%;background:linear-gradient(90deg,${a.color}77,${a.color})">${barW>20?fmt(a.nbc):''}</div></div>
+      <div class="thbar-meta"><div class="thbar-nbc">${barW<=20?fmt(a.nbc):''}</div><div class="thbar-tier" style="color:${tier.color}">${tier.short} · ${pct}%</div></div>`;
+    list.appendChild(row);
+  });
+}
+
+function renderStars(){
+  const c=document.getElementById('stars');c.innerHTML='';
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');s.className='star';const sz=1+Math.random()*2;
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${2+Math.random()*5}s;--op:${.2+Math.random()*.7};animation-delay:${Math.random()*5}s`;
+    c.appendChild(s);
+  }
+}
+
+buildTierTabs();updateKPI();renderTable();
+</script>
+
+
+</body></html>
